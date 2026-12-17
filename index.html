@@ -14,8 +14,8 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- HEADER (ABOUT placed directly next to HOME) -->
-  <header class="site-header" id="top">
+  <!-- HEADER (Order matches page sections 1-to-1: HOME -> ABOUT -> WORK -> EXPERIMENTS -> CERTIFICATES -> CONTACT) -->
+  <header class="site-header" id="top" data-active-section="home">
     <div class="container nav-bar">
       <a href="#home" class="brand-logo" aria-label="NFK — Nafkun Asefa Home">
         <img src="assets/logos/nfk-logo.jpg" alt="NFK Monogram Logo" class="nfk-mark" />
@@ -26,28 +26,32 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#home" class="nav-item active">HOME</a>
-        <a href="#about" class="nav-item">ABOUT</a>
-        <a href="#work" class="nav-item">WORK</a>
-        <a href="#experiments" class="nav-item">EXPERIMENTS</a>
-        <a href="#honors" class="nav-item">CERTIFICATES</a>
-        <a href="#contact" class="nav-item">CONTACT</a>
+        <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+        <a href="#home" class="nav-item active" data-section="home">HOME</a>
+        <a href="#about" class="nav-item" data-section="about">ABOUT</a>
+        <a href="#work" class="nav-item" data-section="work">WORK</a>
+        <a href="#experiments" class="nav-item" data-section="experiments">EXPERIMENTS</a>
+        <a href="#honors" class="nav-item" data-section="honors">CERTIFICATES</a>
+        <a href="#contact" class="nav-item" data-section="contact">CONTACT</a>
       </nav>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="nav-progress-track" aria-hidden="true"><div class="nav-progress" id="navProgress"></div></div>
   </header>
 
   <main id="main-content">
     <!-- 1. HERO -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-section="home">
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="hero-eyebrow">WEST WELLEGA, OROMIA, ETHIOPIA &middot; CLASS OF 2026</span>
           <h1 class="hero-statement">
-            Engineering educational clarity and <span class="accent-sapphire">mathematical software</span> from first principles.
+            <span class="hero-line">Engineering educational clarity</span>
+            <span class="hero-line">and <span class="accent-sapphire">mathematical software</span></span>
+            <span class="hero-line">from first principles.</span>
           </h1>
           <p class="hero-lead justified">
             I am <strong>Nafkun Asefa Asmera</strong>, a boarding-school graduate exploring <strong>Computer Science, Artificial Intelligence, and Applied Mathematics</strong>. From building textbook-grounded study tools in <a href="https://nafkunasefa1-ethiolearn-paypal.static.hf.space/" target="_blank" rel="noopener noreferrer" class="inline-accent">EthioLearn</a>, engineering an independent <a href="https://sit-digital-exam.onrender.com" target="_blank" rel="noopener noreferrer" class="inline-accent">SIT Digital Exam</a> prototype, and pitching <a href="https://tactile-beam-gk59uwp.shipstatic.com" target="_blank" rel="noopener noreferrer" class="inline-accent">GADASpace</a> for NASA Space Apps to authoring 45 pages of independent partition and divisibility proofs, I focus on uncovering missing prerequisite links and building reliable tools across them.
@@ -92,10 +96,45 @@
       </div>
     </section>
 
-    <!-- 2. FEATURED WORK SHOWCASE -->
-    <section class="showcase" id="work">
+    <!-- 2. ABOUT & HOBBIES (Sequential order matching navbar #2 ABOUT) -->
+    <section class="about-section" id="about" data-section="about">
+      <div class="container about-col">
+        <div class="section-intro center-intro">
+          <span class="micro-heading">ABOUT &amp; JOURNEY</span>
+          <h2 class="section-title">From an age-13 computer desk in Gimbi to building educational software</h2>
+        </div>
+
+        <p class="justified">
+          My practical education in engineering began when I was thirteen years old working inside a neighborhood computer center in Gimbi. Customers regularly questioned what a boy could fix until a panicked graduate arrived two hours before a university proposal deadline with broken margins, scattered layout, and grammar errors. Reformatting his draft in time forged lasting friendships with university instructors who encouraged me to pursue international scholarships.
+        </p>
+
+        <p class="justified">
+          Entering <strong>Nejo Ifa Boru Special Boarding Secondary School</strong> for Grades 9 through 12, I aimed not merely for rank but for mastery&mdash;reaching a <strong>99.85%</strong> second-semester Grade 9 average and finishing Rank 1 in Grades 11 and 12. Even when regional disruptions reached campus during my first year, seeing education remain common ground pushed me to stay all four years, contribute across the Science, Math/Tech, and AIDS clubs, and write independent manuscripts exploring integer partitions (32 pages) and unified divisibility (13 pages).
+        </p>
+
+        <p class="justified">
+          When peers in Grade 10 told me bluntly that my rapid explanations left them confused, I learned to trace what I call missing &ldquo;holes&rdquo;&mdash;foundational links learners need bridged before advanced theory clicks. That principle shaped both my voluntary Grade 12 STEM tutoring and the architecture of <strong>EthioLearn</strong>, coded solo on a battery-dead laptop over mobile data. Outside software and proofs, I love solving puzzles of every kind (logic, math, and strategy), playing football, spending time with my peers, watching good movies, and sketching visual diagrams.
+        </p>
+
+        <ul class="hobby-pills" aria-label="Interests and hobbies">
+          <li>Logic &amp; Math Puzzles</li>
+          <li>Football (Soccer)</li>
+          <li>Time With Peers</li>
+          <li>Film &amp; Storytelling</li>
+          <li>Visual Sketching</li>
+          <li>Peer STEM Teaching</li>
+        </ul>
+
+        <div class="about-actions">
+          <a class="btn-primary-nfk" href="resume.html">Open One-Page R&eacute;sum&eacute; (PDF Print)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED WORK SHOWCASE -->
+    <section class="showcase" id="work" data-section="work">
       <div class="container">
-        <div class="section-intro">
+        <div class="section-intro center-intro">
           <span class="micro-heading">SELECTED WORK &amp; INITIATIVES</span>
           <h2 class="section-title">Built across software, aerospace, mathematics, and peer education</h2>
         </div>
@@ -352,8 +391,8 @@
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE EXPERIMENTS SUITE -->
-    <section class="experiments-section" id="experiments">
+    <!-- 4. INTERACTIVE EXPERIMENTS SUITE -->
+    <section class="experiments-section" id="experiments" data-section="experiments">
       <div class="container">
         <div class="section-intro center-intro">
           <span class="micro-heading">INTERACTIVE EXPERIMENTS LAB</span>
@@ -545,8 +584,8 @@
       </div>
     </section>
 
-    <!-- 4. VERIFIED AWARD & COMPETITION CERTIFICATES (5x2 Symmetrical Grid = 10 Certificates) -->
-    <section class="honors-section" id="honors">
+    <!-- 5. VERIFIED AWARD & COMPETITION CERTIFICATES (5x2 Symmetrical Grid = 10 Certificates) -->
+    <section class="honors-section" id="honors" data-section="honors">
       <div class="container">
         <div class="section-intro center-intro">
           <span class="micro-heading">VERIFIED CERTIFICATES &amp; ACADEMIC STANDING</span>
@@ -691,41 +730,8 @@
       </div>
     </section>
 
-    <!-- 5. ABOUT & HOBBIES (All Justified) -->
-    <section class="about-section" id="about">
-      <div class="container about-col">
-        <span class="micro-heading">ABOUT &amp; JOURNEY</span>
-        <h2 class="section-title">From an age-13 computer desk in Gimbi to building educational software</h2>
-
-        <p class="justified">
-          My practical education in engineering began when I was thirteen years old working inside a neighborhood computer center in Gimbi. Customers regularly questioned what a boy could fix until a panicked graduate arrived two hours before a university proposal deadline with broken margins, scattered layout, and grammar errors. Reformatting his draft in time forged lasting friendships with university instructors who encouraged me to pursue international scholarships.
-        </p>
-
-        <p class="justified">
-          Entering <strong>Nejo Ifa Boru Special Boarding Secondary School</strong> for Grades 9 through 12, I aimed not merely for rank but for mastery&mdash;reaching a <strong>99.85%</strong> second-semester Grade 9 average and finishing Rank 1 in Grades 11 and 12. Even when regional disruptions reached campus during my first year, seeing education remain common ground pushed me to stay all four years, contribute across the Science, Math/Tech, and AIDS clubs, and write independent manuscripts exploring integer partitions (32 pages) and unified divisibility (13 pages).
-        </p>
-
-        <p class="justified">
-          When peers in Grade 10 told me bluntly that my rapid explanations left them confused, I learned to trace what I call missing &ldquo;holes&rdquo;&mdash;foundational links learners need bridged before advanced theory clicks. That principle shaped both my voluntary Grade 12 STEM tutoring and the architecture of <strong>EthioLearn</strong>, coded solo on a battery-dead laptop over mobile data. Outside software and proofs, I love solving puzzles of every kind (logic, math, and strategy), playing football, spending time with my peers, watching good movies, and sketching visual diagrams.
-        </p>
-
-        <ul class="hobby-pills" aria-label="Interests and hobbies">
-          <li>Logic &amp; Math Puzzles</li>
-          <li>Football (Soccer)</li>
-          <li>Time With Peers</li>
-          <li>Film &amp; Storytelling</li>
-          <li>Visual Sketching</li>
-          <li>Peer STEM Teaching</li>
-        </ul>
-
-        <div class="about-actions">
-          <a class="btn-primary-nfk" href="resume.html">Open One-Page R&eacute;sum&eacute; (PDF Print)</a>
-        </div>
-      </div>
-    </section>
-
     <!-- 6. CLOSING CONTACT & GITHUB/EMAIL FOOTER (Zero placeholders!) -->
-    <footer class="nfk-footer" id="contact">
+    <footer class="nfk-footer" id="contact" data-section="contact">
       <div class="container footer-card">
         <div class="footer-brand-col">
           <div class="footer-logo-row">

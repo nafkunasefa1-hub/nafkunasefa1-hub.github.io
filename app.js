@@ -3,10 +3,79 @@
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Mobile Navigation Drawer & Active Link Highlight
+  // 1. Mobile Navigation Drawer & Sequential Scroll-Spy with Sliding Pill
+  const headerEl = document.getElementById("top");
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
-  const navItems = document.querySelectorAll(".nav-item");
+  const navPill = document.getElementById("navPill");
+  const navProgress = document.getElementById("navProgress");
+  const navItems = Array.from(document.querySelectorAll(".nav-item"));
+  const sectionOrder = ["home", "about", "work", "experiments", "honors", "contact"];
+  const sectionEls = sectionOrder.map((id) => document.getElementById(id)).filter(Boolean);
+
+  function moveNavPill(activeLink) {
+    if (!navPill || !navLinks || !activeLink || window.innerWidth <= 720) {
+      if (navPill) navPill.style.opacity = "0";
+      return;
+    }
+    const left = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+    navPill.style.width = `${width}px`;
+    navPill.style.transform = `translateX(${left}px)`;
+    navPill.style.opacity = "1";
+  }
+
+  function setActiveSection(secId) {
+    if (!secId) return;
+    if (headerEl && headerEl.getAttribute("data-active-section") !== secId) {
+      headerEl.setAttribute("data-active-section", secId);
+    }
+    let matched = null;
+    navItems.forEach((link) => {
+      const isMatch = (link.getAttribute("data-section") || link.getAttribute("href")?.slice(1)) === secId;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) matched = link;
+    });
+    if (matched) moveNavPill(matched);
+  }
+
+  function updateScrollSpy() {
+    const scrollTop = window.scrollY || window.pageYOffset || 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (navProgress) {
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      navProgress.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    if (scrollTop < 36) {
+      setActiveSection("home");
+      return;
+    }
+    if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 28) {
+      setActiveSection("contact");
+      return;
+    }
+
+    const markerY = 148;
+    let currentId = sectionEls[0]?.id || "home";
+    for (const sec of sectionEls) {
+      if (sec.getBoundingClientRect().top <= markerY) {
+        currentId = sec.id;
+      }
+    }
+    setActiveSection(currentId);
+  }
+
+  let spyScheduled = false;
+  window.addEventListener("scroll", () => {
+    if (spyScheduled) return;
+    spyScheduled = true;
+    requestAnimationFrame(() => {
+      spyScheduled = false;
+      updateScrollSpy();
+    });
+  }, { passive: true });
+  window.addEventListener("resize", () => updateScrollSpy());
 
   menuToggle?.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
@@ -15,12 +84,17 @@
 
   navItems.forEach((link) => {
     link.addEventListener("click", () => {
-      navItems.forEach((n) => n.classList.remove("active"));
-      link.classList.add("active");
+      const secId = link.getAttribute("data-section") || link.getAttribute("href")?.slice(1);
+      if (secId) setActiveSection(secId);
       navLinks?.classList.remove("open");
       menuToggle?.setAttribute("aria-expanded", "false");
     });
   });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => updateScrollSpy());
+  }
+  updateScrollSpy();
 
   // 2. Scroll Reveal Cards
   const revealCards = document.querySelectorAll(".reveal-card");
